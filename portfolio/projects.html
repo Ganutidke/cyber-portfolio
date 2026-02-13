@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | SOC Analyst Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-black text-gray-300 font-mono relative">
+
+    <!-- Background Elements -->
+    <canvas id="matrix-canvas" class="fixed top-0 left-0 w-full h-full -z-10 opacity-20"></canvas>
+    <div class="scanlines"></div>
+    <div class="crt-flicker"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-black/80 backdrop-blur-md border-b border-green-500/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex-shrink-0">
+                    <a href="index.html" class="text-green-500 font-bold text-xl tracking-widest uppercase glitch" data-text="NET_RUNNER">NET_RUNNER</a>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="index.html" class="text-gray-300 hover:text-green-400 hover:bg-green-900/20 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">[ HOME ]</a>
+                        <a href="about.html" class="text-gray-300 hover:text-green-400 hover:bg-green-900/20 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">[ INTEL ]</a>
+                        <a href="skills.html" class="text-gray-300 hover:text-green-400 hover:bg-green-900/20 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">[ ARSENAL ]</a>
+                        <a href="projects.html" class="text-green-400 bg-green-900/20 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">[ OPS ]</a>
+                        <a href="contact.html" class="text-gray-300 hover:text-green-400 hover:bg-green-900/20 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">[ COMMS ]</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Content -->
+    <div class="pt-24 pb-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-screen">
+        <h1 class="text-4xl font-bold text-white mb-8 border-b border-green-500/50 pb-4 inline-block">
+            <i class="fas fa-terminal text-green-500 mr-4"></i>DEPLOYED_OPERATIONS
+        </h1>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            
+            <!-- Project 1 -->
+            <div class="group relative bg-gray-900/50 border border-green-900 hover:border-green-500 transition-colors duration-300 overflow-hidden rounded-lg">
+                <div class="absolute top-0 left-0 w-full h-1 bg-green-500 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></div>
+                <div class="p-6 h-full flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <h2 class="text-xl font-bold text-white">Automated Threat Intel Feed</h2>
+                            <i class="fas fa-shield-alt text-3xl text-green-500 opacity-50"></i>
+                        </div>
+                        <p class="text-gray-400 mb-4 text-sm leading-relaxed">
+                            Engineered a Python-based aggregator that fetches IOCs (Indicators of Compromise) from multiple open-source feeds (AlienVault, VirusTotal). Automatically parses JSON data and integrates with Splunk via HEC for real-time alerting on malicious IPs.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-green-900/30 text-green-400 text-xs rounded border border-green-900">Python 3</span>
+                            <span class="px-2 py-1 bg-green-900/30 text-green-400 text-xs rounded border border-green-900">Splunk API</span>
+                            <span class="px-2 py-1 bg-green-900/30 text-green-400 text-xs rounded border border-green-900">CRON</span>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-gray-800">
+                        <a href="#" class="text-green-500 hover:text-white text-sm font-mono flex items-center group-hover:translate-x-2 transition-transform">
+                            View Source Code <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="group relative bg-gray-900/50 border border-green-900 hover:border-green-500 transition-colors duration-300 overflow-hidden rounded-lg">
+                <div class="absolute top-0 left-0 w-full h-1 bg-green-500 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></div>
+                <div class="p-6 h-full flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <h2 class="text-xl font-bold text-white">Network Traffic Analyzer</h2>
+                            <i class="fas fa-network-wired text-3xl text-blue-500 opacity-50"></i>
+                        </div>
+                        <p class="text-gray-400 mb-4 text-sm leading-relaxed">
+                            Developed a lightweight packet sniffer using Scapy. Detects anomalous TCP handshake patterns and potential C2 beaconing behavior by analyzing packet intervals and payload sizes. Logs alerts to a local SQLite database for review.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-blue-900/30 text-blue-400 text-xs rounded border border-blue-900">Scapy</span>
+                            <span class="px-2 py-1 bg-blue-900/30 text-blue-400 text-xs rounded border border-blue-900">SQLite</span>
+                            <span class="px-2 py-1 bg-blue-900/30 text-blue-400 text-xs rounded border border-blue-900">Networking</span>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-gray-800">
+                        <a href="#" class="text-green-500 hover:text-white text-sm font-mono flex items-center group-hover:translate-x-2 transition-transform">
+                            View Source Code <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="group relative bg-gray-900/50 border border-green-900 hover:border-green-500 transition-colors duration-300 overflow-hidden rounded-lg">
+                <div class="absolute top-0 left-0 w-full h-1 bg-green-500 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></div>
+                <div class="p-6 h-full flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <h2 class="text-xl font-bold text-white">Malware Sandbox Environment</h2>
+                            <i class="fas fa-bug text-3xl text-red-500 opacity-50"></i>
+                        </div>
+                        <p class="text-gray-400 mb-4 text-sm leading-relaxed">
+                            Configured a hardened Cuckoo Sandbox environment on VirtualBox to safely detonate suspicious binaries. Automated the submission process via a REST API wrapper, allowing the SOC team to scan email attachments instantly.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-red-900/30 text-red-400 text-xs rounded border border-red-900">Cuckoo</span>
+                            <span class="px-2 py-1 bg-red-900/30 text-red-400 text-xs rounded border border-red-900">VirtualBox</span>
+                            <span class="px-2 py-1 bg-red-900/30 text-red-400 text-xs rounded border border-red-900">API Integration</span>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-gray-800">
+                        <a href="#" class="text-green-500 hover:text-white text-sm font-mono flex items-center group-hover:translate-x-2 transition-transform">
+                            View Documentation <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 4 -->
+            <div class="group relative bg-gray-900/50 border border-green-900 hover:border-green-500 transition-colors duration-300 overflow-hidden rounded-lg">
+                <div class="absolute top-0 left-0 w-full h-1 bg-green-500 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></div>
+                <div class="p-6 h-full flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <h2 class="text-xl font-bold text-white">Log Retention Policy Audit Script</h2>
+                            <i class="fas fa-file-contract text-3xl text-yellow-500 opacity-50"></i>
+                        </div>
+                        <p class="text-gray-400 mb-4 text-sm leading-relaxed">
+                            Powershell script that audits Windows Event Logs across domain controllers to ensure compliance with 90-day retention policies. Generates an HTML report highlighting servers with configuration drift.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-yellow-900/30 text-yellow-400 text-xs rounded border border-yellow-900">PowerShell</span>
+                            <span class="px-2 py-1 bg-yellow-900/30 text-yellow-400 text-xs rounded border border-yellow-900">Active Directory</span>
+                            <span class="px-2 py-1 bg-yellow-900/30 text-yellow-400 text-xs rounded border border-yellow-900">Compliance</span>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-gray-800">
+                        <a href="#" class="text-green-500 hover:text-white text-sm font-mono flex items-center group-hover:translate-x-2 transition-transform">
+                            View Script <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-black py-8 border-t border-green-900/30 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-gray-500 text-sm font-mono">
+                &copy; 2026 NET_RUNNER // SECURITY OPERATIONS. <span class="text-green-900">SYSTEM SECURE.</span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
